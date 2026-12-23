@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Сводка возможностей НПФ «Севекс» — Кибербиологическая инкубация и энергоэффективность</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #b86b00;
+      --focus: #1f4e5f;
+
+      /* Tag surface */
+      --tag-bg: #f5e6c4;
+      --secondary-soft: #e6eff2;
+      --positive-soft: #e7f2ec;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus states */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Anchor nav inside hero */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-link .index-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Typography */
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.4;
+      margin: var(--space-md) 0 0;
+      max-width: 58ch;
+    }
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 62ch;
+      line-height: 1.4;
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    p.prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    p.prose-muted {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    /* Key figure cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card.accent-top {
+      border-top: 3px solid var(--secondary);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Two-column editorial splits */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .split-wide-right {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Sidebar / callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Numbered item list */
+    .numbered-list {
+      display: grid;
+      gap: var(--space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .numbered-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .numbered-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .index-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      min-width: 2.25rem;
+      text-align: center;
+    }
+
+    /* Tag chips */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .tag-chip {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip.teal {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Controls & interactive buttons */
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn svg, summary svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.active:hover, .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Timeline step buttons */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .stage-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .stage-btn.active {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset 0 3px 0 0 var(--secondary);
+    }
+    .stage-btn-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .stage-btn-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 320px;
+      margin-top: var(--space-md);
+    }
+    .chart-box-sm {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      height: 260px;
+      margin-top: var(--space-md);
+    }
+
+    /* Architecture interactive SVG schematic */
+    .schematic-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .arch-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .arch-node:hover rect, .arch-node:focus-visible rect {
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+    .arch-node.active rect.node-box {
+      fill: var(--secondary-soft);
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table thead th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .col-sevex {
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    /* Equipment cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .module-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .module-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      align-self: flex-start;
+    }
+    .module-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .module-list li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* ROI Calculator inputs */
+    .calc-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .input-val-badge {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .num-input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="number"], select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-lg);
+    }
+
+    /* Contacts footer card */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .contact-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .contact-value {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .copy-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Collapsible details */
+    details.inline-details {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--section-rule);
+      margin-top: var(--space-md);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.inline-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .split-asymmetric,
+      .split-equal,
+      .split-wide-right {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .num-input-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 00. HERO / DOSSIER OPENING -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Сводка возможностей</span>
+          <span class="dossier-meta">НПФ «Севекс» · Научно-производственный центр · С 1982 / 1992 гг.</span>
+        </div>
+        <span class="dossier-meta">Промышленное птицеводство РФ и СНГ</span>
+      </div>
+
+      <h1 class="hero-title">Наука, точная физика и энергосбережение в промышленном инкубатории</h1>
+      <p class="standfirst">Как кибербиологическое управление, двухтрубная вентиляция и отечественная автоматика превращают инкубаторий из центра затрат в управляемый источник прибыли.</p>
+      <p class="hero-lede">
+        НПФ «Севекс» объединяет более 40 лет прикладных научных исследований в области тепломассообмена и эмбриологии с собственной разработкой аппаратных модулей КИМ, БКУ-В и платформы диспетчеризации «Севекс.Контроль». Решения обеспечивают стабильную выводимость до 92% и окупаются за 1,5–2,5 отопительных сезона.
+      </p>
+
+      <div class="kpi-grid" aria-label="Ключевые показатели эффективности">
+        <div class="figure-card accent-top">
+          <span class="figure-label">Научная школа и опыт</span>
+          <span class="figure-value">40+ лет</span>
+          <span class="figure-note">Научный костяк сформирован в 1982 г., компания основана в 1992 г. Более 500 инсталляций в 150+ хозяйствах.</span>
+        </div>
+        <div class="figure-card accent-top">
+          <span class="figure-label">Точность микроклимата</span>
+          <span class="figure-value">±0,1 °C</span>
+          <span class="figure-note">В 3 раза точнее классических релейных систем (±0,3–0,5 °C). Стабильная выводимость до 92%.</span>
+        </div>
+        <div class="figure-card accent-top">
+          <span class="figure-label">Экономия ресурсов</span>
+          <span class="figure-value">в 2,5 раза</span>
+          <span class="figure-note">Снижение нагрузки на котельную за счёт рекуперации (КПД 85–90%) и экономия до 50% электричества.</span>
+        </div>
+        <div class="figure-card accent-top">
+          <span class="figure-label">Окупаемость (ROI)</span>
+          <span class="figure-value">1,5–2,5 сезона</span>
+          <span class="figure-note">При стоимости на 30–40% ниже европейских аналогов (зависит от климатической зоны предприятия).</span>
+        </div>
+      </div>
+
+      <nav class="toc-strip" aria-label="Разделы сводки">
+        <a class="toc-link" href="#science"><span class="index-num">01</span> Научный потенциал</a>
+        <a class="toc-link" href="#incubation"><span class="index-num">02</span> Прецизионная инкубация</a>
+        <a class="toc-link" href="#energy"><span class="index-num">03</span> Энергия и биобезопасность</a>
+        <a class="toc-link" href="#ecosystem"><span class="index-num">04</span> КИМ, БКУ-В и «Севекс.Контроль»</a>
+        <a class="toc-link" href="#roi"><span class="index-num">05</span> Экономика и контакты</a>
+      </nav>
+    </header>
+
+    <!-- 01. НАУЧНЫЙ ПОТЕНЦИАЛ И СУВЕРЕНИТЕТ -->
+    <section id="science" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 01</span>
+          <span class="dossier-meta">Академический фундамент и технологический суверенитет</span>
+        </div>
+        <span class="dossier-meta">1982 — Научная школа · 1992 — НПФ «Севекс»</span>
+      </div>
+
+      <h2 class="section-title">Фундаментальная наука вместо копирования импортных схем</h2>
+      <p class="section-deck">За каждым технологическим решением стоит собственный научно-исследовательский коллектив и более сорока лет испытаний на реальных птицефабриках.</p>
+
+      <div class="split-asymmetric">
+        <div>
+          <p class="prose">
+            Научный костяк будущего центра сформировался ещё в <strong>1982 году</strong> в рамках академических исследований автоматизации животноводства и птицеводства, а в <strong>1992 году</strong> была основана научно-производственная фирма «Севекс». Коллектив, включал <strong>трёх кандидатов технических наук и одного академика</strong>, на счету которых более <strong>50 патентов</strong>.
+          </p>
+          <p class="prose">
+            В отличие от поставщиков, воспроизводящих типовые зарубежные шкафы и релейную автоматику, НПФ «Севекс» рассматривает инкубаторий как единую физико-биологическую систему. Алгоритмы управления предварительно проверяются имитационным моделированием и отлажены на более чем <strong>500 промышленных инсталляциях</strong> в <strong>150+ хозяйствах</strong> в <strong>12 регионах России и странах СНГ</strong>.
+          </p>
+
+          <ol class="numbered-list">
+            <li class="numbered-item">
+              <span class="index-badge">01</span>
+              <div>
+                <strong>100% российская разработка программного и аппаратного обеспечения</strong>
+                <div class="figure-note">Собственные контроллеры, отечественная элементная база и независимая программная платформа исключают риск блокировки оборудования или остановки из-за санкций.</div>
+              </div>
+            </li>
+            <li class="numbered-item">
+              <span class="index-badge">02</span>
+              <div>
+                <strong>Сервисный суверенитет и рублевое ценообразование</strong>
+                <div class="figure-note">Склады запчастей (ЗИП) и сервисные инженеры находятся в России. Все расчёты фиксируются в рублях, а обслуживание доступно силами штатной службы КИПиА предприятия.</div>
+              </div>
+            </li>
+            <li class="numbered-item">
+              <span class="index-badge">03</span>
+              <div>
+                <strong>Работа в суровом климате и «мягкая адаптация» персонала</strong>
+                <div class="figure-note">Оборудование спроектировано для перепадов наружных температур от −30 °C до +30 °C. Специалисты с академическим опытом сопровождают первые закладки яйца и обучают операторов.</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="aside-box" aria-label="Ключевые факты о научной базе">
+          <h3 class="aside-box-title">Ключевые научные ориентиры</h3>
+          <div class="figure-card" style="margin-bottom: var(--space-md);">
+            <span class="figure-label">Интеллектуальное ядро</span>
+            <span class="figure-value" style="font-size: 1.5rem;">3 к.т.н. + 1 академик</span>
+            <span class="figure-note">Более 50 зарегистрированных патентов и авторских свидетельств на методы управления и оборудование.</span>
+          </div>
+          <div class="figure-card" style="margin-bottom: var(--space-md);">
+            <span class="figure-label">География внедрений</span>
+            <span class="figure-value" style="font-size: 1.5rem;">12 регионов РФ и СНГ</span>
+            <span class="figure-note">Свыше 150 птицеводческих хозяйств, включая селекционно-генетические центры и крупные бройлерные комплексы.</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag-chip">50+ патентов</span>
+            <span class="tag-chip teal">ЗИП в России</span>
+            <span class="tag-chip">От −30 °C до +30 °C</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. ПРЕЦИЗИОННАЯ ИНКУБАЦИЯ И КИБЕРБИОЛОГИЯ -->
+    <section id="incubation" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 02</span>
+          <span class="dossier-meta">Биофизика процесса и кибербиологическое управление</span>
+        </div>
+        <span class="dossier-meta">Метод акад. А. Н. Крылова · ШИМ 32 сек · Точность ±0,1 °C</span>
+      </div>
+
+      <h2 class="section-title">Эмбрион как активный двигатель: управление без «температурных качелей»</h2>
+      <p class="section-deck">Система не ждёт отклонений, а каждые 32 секунды адаптируется под «цифровую подпись» конкретной партии яиц и стадию развития птенца.</p>
+
+      <div class="split-wide-right">
+        <div class="figure-card">
+          <span class="figure-label">Принцип кибербиологического управления</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Почему стандартных регуляторов недостаточно</h3>
+          <p class="prose" style="font-size: 0.95rem;">
+            Традиционные релейные и классические ПИД-системы работают с закладкой как с пассивным грузом и допускают колебания температуры амплитудой <strong>±0,3…0,5 °C</strong>. В первые сутки это провоцирует патологии развития, а во второй половине инкубации — перегрев и массовую гибель перед наклевом («задохликов»).
+          </p>
+          <p class="prose" style="font-size: 0.95rem;">
+            В технологии «Севекс» используется <strong>метод академика А. Н. Крылова</strong>: автоматика в безопасном диапазоне определяет индивидуальную теплофизическую «цифровую подпись» закладки. А <strong>широтно-импульсное управление (ШИМ)</strong> с циклом 32 секунды дозирует нагрев, охлаждение и влажность с точностью <strong>±0,1 °C</strong>, используя даже простые и надёжные исполнительные устройства.
+          </p>
+
+          <details class="inline-details">
+            <summary>
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              Как система адаптируется под разные виды птицы
+            </summary>
+            <p class="prose" style="font-size: 0.9rem; margin-bottom: var(--space-sm);">
+              Яйца кур, уток, индеек и гусей различаются по массе, пористости скорлупы, скорости влагопотери и объёму выделяемого тепла во второй половине цикла. Программный модуль автоматически перестраивает пороги охлаждения и вентиляции под выбранный вид и возраст родительского стада:
+            </p>
+            <ul class="module-list">
+              <li><strong>Куры (20–21 сутки):</strong> потеря влаги 0,5–0,6%/сут на старте и 0,7–0,8%/сут после замыкания аллантоиса; контрольные просмотры на 6, 11 и 19 день.</li>
+              <li><strong>Утки и индейки (27–28 суток):</strong> повышенная теплоотдача во 2-й половине цикла требует более раннего и интенсивного отвода тепла; просмотры на 7, 13 и 25 день.</li>
+              <li><strong>Гуси (30–31 сутки):</strong> высокая теплоёмкость крупного яйца и обязательное периодическое охлаждение с опрыскиванием; просмотры на 8, 15 и 28 день.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="figure-label">Интерактивный разбор цикла</span>
+              <h3 class="sub-title" style="margin: var(--space-xs) 0 0;">Динамика температуры и биологическое тепло эмбриона</h3>
+            </div>
+            <div class="control-group" style="margin-bottom: 0;" role="group" aria-label="Выбор вида птицы">
+              <button type="button" class="btn btn-secondary active" id="species-chicken" onclick="selectSpecies('chicken')">Куры (21 д.)</button>
+              <button type="button" class="btn btn-secondary" id="species-duck" onclick="selectSpecies('duck')">Утки / Индейки (28 д.)</button>
+              <button type="button" class="btn btn-secondary" id="species-goose" onclick="selectSpecies('goose')">Гуси (31 д.)</button>
+            </div>
+          </div>
+
+          <div class="stage-tabs" role="tablist" aria-label="Этапы развития эмбриона">
+            <button type="button" class="stage-btn active" id="stage-btn-1" role="tab" aria-selected="true" onclick="selectStage(1)">
+              <span class="stage-btn-kicker" id="stage-kicker-1">ЭТАП I · ДНИ 1–6</span>
+              <span class="stage-btn-title">Органогенез и прогрев</span>
+            </button>
+            <button type="button" class="stage-btn" id="stage-btn-2" role="tab" aria-selected="false" onclick="selectStage(2)">
+              <span class="stage-btn-kicker" id="stage-kicker-2">ЭТАП II · ДНИ 7–15</span>
+              <span class="stage-btn-title">Замыкание аллантоиса и био-тепло</span>
+            </button>
+            <button type="button" class="stage-btn" id="stage-btn-3" role="tab" aria-selected="false" onclick="selectStage(3)">
+              <span class="stage-btn-kicker" id="stage-kicker-3">ЭТАП III · ДНИ 16–21</span>
+              <span class="stage-btn-title">Вывод, охлаждение и сушка</span>
+            </button>
+          </div>
+
+          <div id="stage-detail-box" class="aside-box" style="margin-top: 0;">
+            <div class="aside-box-title" id="stage-detail-title">Этап I: Закладка органов и защита от температурного шока</div>
+            <p class="prose" id="stage-detail-text" style="margin-bottom: var(--space-xs); font-size: 0.9375rem;"></p>
+            <div class="figure-note" id="stage-detail-risk"></div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="incubationChart" aria-label="График сравнения точности удержания температуры ШИМ Севекс и релейного регулятора"></canvas>
+          </div>
+          <div class="figure-note" style="margin-top: var(--space-sm);">
+            Сравнение амплитуды колебаний в установившемся режиме: прецизионный контур «Севекс» (±0,1 °C) против традиционных релейных систем (±0,3…0,5 °C), а также переход эмбрионов от потребления тепла к генерации собственного био-тепла.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. ЭНЕРГОСБЕРЕЖЕНИЕ И КЛИМАТИЧЕСКАЯ АРХИТЕКТУРА -->
+    <section id="energy" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 03</span>
+          <span class="dossier-meta">Климатический инжиниринг и биобезопасность</span>
+        </div>
+        <span class="dossier-meta">Двухтрубная вентиляция · Рекуперация 85–90% · HEPA H13</span>
+      </div>
+
+      <h2 class="section-title">Конец «отоплению улицы»: экономия тепла в 2,5 раза и «биологическая броня»</h2>
+      <p class="section-deck">По нормативу РФ отопление зала 1000 м² требует 0,0342 Гкал/м² в месяц — до 70% этой энергии традиционно уходит на нагрев уличного воздуха, который тут же выбрасывается наружу при +38 °C.</p>
+
+      <div class="split-equal" style="margin-bottom: var(--space-xl);">
+        <div class="schematic-wrap">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm);">
+            <span class="figure-label">Интерактивная схема контура</span>
+            <span class="figure-note">Нажмите на любой узел архитектуры</span>
+          </div>
+          <svg class="schematic-svg" viewBox="0 0 640 340" role="img" aria-label="Схема двухтрубной вентиляции, рекуперации и замкнутого охлаждения НПФ Севекс">
+            <rect x="8" y="8" width="624" height="324" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Connection paths -->
+            <path d="M 122 68 L 220 68" stroke="var(--data-1)" stroke-width="3" fill="none"/>
+            <path d="M 350 68 L 415 68 L 415 112" stroke="var(--data-1)" stroke-width="3" fill="none"/>
+            <path d="M 350 154 L 195 154 L 195 215" stroke="var(--data-1)" stroke-width="3" fill="none"/>
+            <path d="M 390 250 L 445 250 L 445 182" stroke="var(--data-4)" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+            <path d="M 290 284 L 290 302 L 495 302 L 495 284" stroke="var(--data-3)" stroke-width="3" fill="none"/>
+
+            <!-- Node 1: Air intake 5-6m -->
+            <g class="arch-node active" id="arch-node-intake" tabindex="0" role="button" aria-label="Забор воздуха на высоте 5–6 метров" onclick="selectArchNode('intake')" onkeydown="handleArchKey(event, 'intake')">
+              <rect class="node-box" x="22" y="34" width="112" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="32" y="55" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">01 · ЗАБОР 5–6 М</text>
+              <text x="32" y="74" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">Свежий воздух</text>
+              <text x="32" y="90" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Без приземной пыли</text>
+            </g>
+
+            <!-- Node 2: HEPA H13 -->
+            <g class="arch-node" id="arch-node-hepa" tabindex="0" role="button" aria-label="Многоступенчатая фильтрация до HEPA H13" onclick="selectArchNode('hepa')" onkeydown="handleArchKey(event, 'hepa')">
+              <rect class="node-box" x="220" y="34" width="136" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="230" y="55" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">02 · ФИЛЬТРАЦИЯ</text>
+              <text x="230" y="74" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">G4 → HEPA H13</text>
+              <text x="230" y="90" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Очистка 99,97%</text>
+            </g>
+
+            <!-- Node 3: Recuperator -->
+            <g class="arch-node" id="arch-node-recup" tabindex="0" role="button" aria-label="Теплообменник-рекуператор с КПД 85–90%" onclick="selectArchNode('recup')" onkeydown="handleArchKey(event, 'recup')">
+              <rect class="node-box" x="350" y="112" width="248" height="70" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="364" y="133" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">03 · РЕКУПЕРАТОР БКУ-В</text>
+              <text x="364" y="152" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Возврат 85–90% тепла выброса</text>
+              <text x="364" y="169" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Защита от обмерзания ниже −15 °C</text>
+            </g>
+
+            <!-- Node 4: Chambers under positive pressure -->
+            <g class="arch-node" id="arch-node-chamber" tabindex="0" role="button" aria-label="Двухтрубная подача и избыточное давление в камерах" onclick="selectArchNode('chamber')" onkeydown="handleArchKey(event, 'chamber')">
+              <rect class="node-box" x="22" y="215" width="368" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="36" y="236" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">04 · ИНКУБАЦИОННЫЕ КАМЕРЫ (КИМ)</text>
+              <text x="36" y="255" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Двухтрубный контур + избыточное давление</text>
+              <text x="36" y="272" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Потоки изолированы; био-тепло после 11-го дня — ресурс</text>
+            </g>
+
+            <!-- Node 5: Closed chiller loop -->
+            <g class="arch-node" id="arch-node-chiller" tabindex="0" role="button" aria-label="Чиллерная система с замкнутым контуром охлаждения" onclick="selectArchNode('chiller')" onkeydown="handleArchKey(event, 'chiller')">
+              <rect class="node-box" x="424" y="215" width="194" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="436" y="236" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">05 · ЧИЛЛЕРНЫЙ КОНТУР</text>
+              <text x="436" y="255" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">−70% сточных вод</text>
+              <text x="436" y="272" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Бесплатная горячая вода</text>
+            </g>
+
+            <!-- Legend line -->
+            <text x="22" y="318" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface-variant)">СИНИЙ: ПРИТОК · КРАСНЫЙ ПУНКТИР: ВЫТЯЖКА 38 °C / 60% · ЗЕЛЁНЫЙ: ОХЛАЖДЕНИЕ</text>
+          </svg>
+        </div>
+
+        <div class="figure-card" style="justify-content: space-between;">
+          <div>
+            <span class="figure-label" id="arch-detail-kicker">Узел 01 · Защита на входе</span>
+            <h3 class="sub-title" id="arch-detail-title" style="margin-top: var(--space-xs);">Забор свежего воздуха на высоте 5–6 метров</h3>
+            <p class="prose" id="arch-detail-desc">
+              Приземный слой воздуха вокруг птицефабрик насыщен пылью, спорами плесени и аэрозольными патогенами. Забор приточного воздуха на высоте 5–6 метров отсекает основную биологическую нагрузку ещё до входа в вентиляционную установку.
+            </p>
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <div class="aside-box-title">Практический эффект узла</div>
+              <p class="prose" id="arch-detail-impact" style="margin: 0; font-size: 0.9375rem;">
+                Снижение нагрузки на фильтры тонкой очистки и уменьшение риска бактериального обсеменения инкубатория независимо от розы ветров и работ на территории.
+              </p>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-top: var(--space-md); margin-bottom: 0;" role="group" aria-label="Быстрый выбор узла вентиляции">
+            <button type="button" class="btn btn-secondary active" id="arch-btn-intake" onclick="selectArchNode('intake')">01 Забор</button>
+            <button type="button" class="btn btn-secondary" id="arch-btn-hepa" onclick="selectArchNode('hepa')">02 HEPA H13</button>
+            <button type="button" class="btn btn-secondary" id="arch-btn-recup" onclick="selectArchNode('recup')">03 Рекуператор</button>
+            <button type="button" class="btn btn-secondary" id="arch-btn-chamber" onclick="selectArchNode('chamber')">04 Двухтрубный контур</button>
+            <button type="button" class="btn btn-secondary" id="arch-btn-chiller" onclick="selectArchNode('chiller')">05 Чиллер</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Параметр эффективности</th>
+              <th>Традиционная схема (нормативы РФ)</th>
+              <th>Архитектура НПФ «Севекс»</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Удельное теплопотребление</strong></td>
+              <td>0,0342 Гкал на 1 м² в месяц (85 000–120 000 руб./мес на зал 1000 м²)</td>
+              <td class="col-sevex">Снижение нагрузки на котельную и обогрев в 2,5 раза</td>
+            </tr>
+            <tr>
+              <td><strong>Энергозатраты на партию (100 тыс. яиц)</strong></td>
+              <td>175 000 – 360 000 руб. за 21-дневный цикл по электричеству</td>
+              <td class="col-sevex">Экономия до 50% за счёт рекуперации и метаболического тепла эмбрионов</td>
+            </tr>
+            <tr>
+              <td><strong>Выброс отработанного воздуха</strong></td>
+              <td>Прямой сброс тепла (+38 °C / 60% влажности) в атмосферу</td>
+              <td class="col-sevex">Возврат 85–90% тепла обратно в цикл приточного воздуха</td>
+            </tr>
+            <tr>
+              <td><strong>Биологические риски</strong></td>
+              <td>Общий воздухообмен зала и шкафов, риск перекрёстного заражения</td>
+              <td class="col-sevex">Двухтрубная изоляция, избыточное давление и очистка HEPA H13 (99,97%)</td>
+            </tr>
+            <tr>
+              <td><strong>Водоотведение охлаждения</strong></td>
+              <td>Прямоточный сброс воды и риски экологических штрафов</td>
+              <td class="col-sevex">Замкнутый чиллерный контур: −70% стоков + бесплатная горячая вода</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04. НОМЕНКЛАТУРА ОБОРУДОВАНИЯ И ЦИФРОВАЯ ЭКОСИСТЕМА -->
+    <section id="ecosystem" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 04</span>
+          <span class="dossier-meta">Оборудование, программный комплекс и бесшовная модернизация</span>
+        </div>
+        <span class="dossier-meta">КИМ · БКУ-В · «Севекс.Контроль»</span>
+      </div>
+
+      <h2 class="section-title">Единая цифровая экосистема с заменой «мозгов» на любом парке шкафов</h2>
+      <p class="section-deck">НПФ «Севекс» модернизирует как отечественные машины, так и импортные шкафы, сохраняя исправный корпус и механику (главное требование -сохранный корпус).</p>
+
+      <div class="card-grid">
+        <article class="module-card">
+          <span class="module-code">Модуль КИМ</span>
+          <h3 class="sub-title">Кибербиологический Инкубационный Модуль</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-xs);">
+            Прецизионный микропроцессорный контроллер нового поколения для управления инкубационными и выводными шкафами любых марок.
+          </p>
+          <ul class="module-list">
+            <li>Удержание температуры с точностью ±0,1 °C на базе ШИМ-алгоритма (период 32 с).</li>
+            <li>Автоматическая адаптация теплообмена под биологическую фазу эмбриона и вид птицы.</li>
+            <li>Контроль поворота лотков, освещения, воздушного потока и токовая защита ТЭНов.</li>
+            <li>Полная гальваническая развязка и устойчивость к промышленным помехам электросети.</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <span class="module-code">Модуль БКУ-В</span>
+          <h3 class="sub-title">Блок Кибернетического Управления Вентиляцией</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-xs);">
+            Интеллектуальный контроллер общезаводского климата, приточно-вытяжной вентиляции, рекуператоров и чиллерных контуров.
+          </p>
+          <ul class="module-list">
+            <li>Координация двухтрубной подачи воздуха и поддержание избыточного давления в камерах.</li>
+            <li>Автоматическая защита рекуператоров от обмерзания при температурах ниже −15 °C.</li>
+            <li>Универсальное управление калориферами (обогрев зимой, охлаждение с осушением летом).</li>
+            <li>Поддержка автономных воздухонагревателей с КПД до 99,6% для отказа от старых котельных.</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <span class="module-code">«Севекс.Контроль»</span>
+          <h3 class="sub-title">Автономная платформа диспетчеризации</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-xs);">
+            Локальный диспетчерский пульт на предприятии (до 255 инкубаторов) — работает без интернета и облачных сервисов.
+          </p>
+          <ul class="module-list">
+            <li><strong>FFT-диагностика:</strong> спектральный анализ 9 спектров вибрации вентиляторов для выявления износа до аварии.</li>
+            <li><strong>Исключение ошибок персонала:</strong> защита от «замороженных цифр», голосовое оповещение об аварии и многоуровневая эскалация.</li>
+            <li><strong>Прозрачный аудит:</strong> поминутный архив до 5 лет, план цеха, «Паспорт партии» и интеграция с 1С.</li>
+            <li><strong>Режимы КИПиА:</strong> предпусковой тест на 40 позиций и безопасный режим ТО.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. ЭКОНОМИКА, КАЛЬКУЛЯТОР ROI И КОНТАКТЫ -->
+    <section id="roi" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 05</span>
+          <span class="dossier-meta">Технико-экономическое обоснование и связь с инженерами</span>
+        </div>
+        <span class="dossier-meta">CapEx −30–40% · Выводимость до 92% · ROI 1,5–2,5 сезона</span>
+      </div>
+
+      <h2 class="section-title">Оценка экономического эффекта и окупаемости для вашего инкубатория</h2>
+      <p class="section-deck">Стоимость решений «Севекс» на 30–40% ниже зарубежных систем, а экономия газа, электроэнергии и рост сохранности закладки обеспечивают возврат инвестиций за 1,5–2,5 отопительных сезона.</p>
+
+      <div class="split-asymmetric">
+        <div class="figure-card">
+          <span class="figure-label">Параметры предприятия</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Сценарий расчёта</h3>
+
+          <div class="control-group" role="group" aria-label="Готовые сценарии инкубатория">
+            <button type="button" class="btn btn-secondary" id="preset-small" onclick="applyPreset(500, 40, 'central', 'preset-small')">Цех 500 м²</button>
+            <button type="button" class="btn btn-secondary active" id="preset-typical" onclick="applyPreset(1000, 100, 'central', 'preset-typical')">Типовой зал 1000 м²</button>
+            <button type="button" class="btn btn-secondary" id="preset-large" onclick="applyPreset(2500, 250, 'ural', 'preset-large')">Комплекс 2500 м² (Урал)</button>
+          </div>
+
+          <div class="calc-controls">
+            <div class="input-field">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-area">Площадь инкубатория, м²</label>
+                <span class="input-val-badge" id="val-area">1 000 м²</span>
+              </div>
+              <div class="num-input-pair">
+                <input type="range" id="slider-area" min="300" max="5000" step="100" value="1000" oninput="syncAreaFromSlider(this.value)">
+                <input type="number" id="input-area" min="300" max="5000" step="100" value="1000" aria-label="Площадь инкубатория в квадратных метрах" oninput="syncAreaFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="input-field">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-eggs">Объём единовременной закладки, тыс. яиц</label>
+                <span class="input-val-badge" id="val-eggs">100 тыс.</span>
+              </div>
+              <div class="num-input-pair">
+                <input type="range" id="slider-eggs" min="20" max="500" step="10" value="100" oninput="syncEggsFromSlider(this.value)">
+                <input type="number" id="input-eggs" min="20" max="500" step="10" value="100" aria-label="Объём закладки в тысячах яиц" oninput="syncEggsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="input-field">
+              <label class="input-label" for="select-climate">Климатическая зона предприятия</label>
+              <select id="select-climate" onchange="clearActivePresets(); updateROI()">
+                <option value="south">Южные регионы (мягкая зима, 5 мес. отопления)</option>
+                <option value="central" selected>Центральная полоса РФ (6–7 мес. отопления)</option>
+                <option value="ural">Урал, Сибирь и Север (7–8 мес. отопления, до −30 °C)</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="figure-note" style="margin-top: var(--space-md);">
+            Ориентировочный расчёт опирается на нормативы РФ (0,0342 Гкал/м² в мес. при тарифе ~3 000 руб./Гкал и электрозатратах 175–360 тыс. руб. на партию 100 тыс. яиц). Точная смета формируется после бесплатного технологического аудита.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="figure-label">Прогнозный эффект модернизации</span>
+          <div class="kpi-grid" style="margin-top: var(--space-sm);">
+            <div class="figure-card" style="background: var(--surface-container);">
+              <span class="figure-label">Окупаемость (ROI)</span>
+              <span class="figure-value" id="roi-seasons">~1,8–2,0 сезона</span>
+              <span class="figure-note">В рамках типового коридора 1,5–2,5 отопительных сезона</span>
+            </div>
+            <div class="figure-card" style="background: var(--positive-soft);">
+              <span class="figure-label">Выводимость</span>
+              <span class="figure-value" style="color: var(--positive);">до 92%</span>
+              <span class="figure-note" id="roi-hatch-gain">Прирост +1–2% к импортным аналогам</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: var(--space-md);">
+            <div class="figure-card">
+              <span class="figure-label">Экономия на отоплении (в сезон)</span>
+              <span class="figure-value" id="roi-heat-save" style="font-size: 1.55rem;">369 тыс. руб.</span>
+              <span class="figure-note">Снижение затрат котельной в 2,5 раза</span>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">Экономия электричества (12 циклов/год)</span>
+              <span class="figure-value" id="roi-elec-save" style="font-size: 1.55rem;">1 605 тыс. руб.</span>
+              <span class="figure-note">До 50% за счёт рекуперации и био-тепла</span>
+            </div>
+          </div>
+
+          <div class="chart-box-sm">
+            <canvas id="roiChart" aria-label="Сравнение годовых энергозатрат до и после внедрения НПФ Севекс"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACTS BLOCK -->
+      <div class="aside-box" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="sub-title" style="margin: 0;">Технологический аудит и консультация специалистов НПФ «Севекс»</h3>
+            <p class="prose-muted" style="margin: var(--space-xs) 0 0;">Оценим текущие теплопотери, проверим состояние шкафов и подготовим расчёт сметы модернизации.</p>
+          </div>
+          <span class="dossier-pill">Прямая связь с производителем</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div>
+              <span class="figure-label">Телефон</span>
+              <div class="contact-value">+7 905 100 51 93</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary" onclick="copyContact('+7 905 100 51 93', 'feedback-phone')">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                Скопировать номер
+              </button>
+              <div class="copy-feedback" id="feedback-phone" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <span class="figure-label">Электронная почта</span>
+              <div class="contact-value">seveks@frolovi.ru</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary" onclick="copyContact('seveks@frolovi.ru', 'feedback-email')">
+                <i data-lucide="mail" aria-hidden="true"></i>
+                Скопировать email
+              </button>
+              <div class="copy-feedback" id="feedback-email" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <span class="figure-label">Сообщество ВКонтакте</span>
+              <div class="contact-value">vk.ru/npfseveks</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary" onclick="copyContact('vk.ru/npfseveks', 'feedback-vk')">
+                <i data-lucide="share-2" aria-hidden="true"></i>
+                Скопировать адрес ВК
+              </button>
+              <div class="copy-feedback" id="feedback-vk" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer style="margin-top: var(--space-lg); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md); font-size: 0.875rem; color: var(--on-surface-variant);">
+        Источники: внутренние аналитические материалы и технологический паспорт НПФ «Севекс», нормативы энергопотребления промышленных инкубаториев РФ, стандарты номенклатуры оборудования КИМ, БКУ-В и платформы «Севекс.Контроль».
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Global state
+    const appState = {
+      species: 'chicken',
+      stage: 1,
+      archNode: 'intake',
+      area: 1000,
+      eggs: 100,
+      climate: 'central'
+    };
+
+    let incubationChart = null;
+    let roiChart = null;
+
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // Species & Stages data (using template literals)
+    const speciesConfig = {
+      chicken: {
+        label: `Куры (цикл 20–21 день)`,
+        days: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21],
+        stages: {
+          1: {
+            kicker: `ЭТАП I · ДНИ 1–6`,
+            title: `Органогенез и интенсивный стартовый прогрев`,
+            text: `Закладка всех систем органов и формирование амниона. Требуется ровный прогрев и повышенная влажность для сохранения воды в белке. Точность ±0,1 °C защищает зародыш на самом уязвимом старте.`,
+            risk: `Исключаются температурные шоки, вызывающие акранию (недоразвитие черепа) и эктопию (незакрытую брюшину на 3–5 день).`
+          },
+          2: {
+            kicker: `ЭТАП II · ДНИ 7–15`,
+            title: `Замыкание аллантоиса и переход на био-тепло`,
+            text: `К 11-му дню аллантоис замыкается в остром конце и включает всю поверхность скорлупы в газообмен. Эмбрион превращается в активный генератор тепла. Система «Севекс» автоматически переключается с нагрева на отвод избыточного тепла.`,
+            risk: `Предотвращается «соревнование» каналов нагрева и охлаждения, а снижение влажности вовремя выводит продукты обмена.`
+          },
+          3: {
+            kicker: `ЭТАП III · ДНИ 16–21`,
+            title: `Переход на лёгочное дыхание, вывод и умная сушка`,
+            text: `Внутрияйцевая температура превышает воздух на 2–6 °C. Необходим усиленный воздухообмен: снижение кислорода всего на 1% сокращает вывод на 5%. Автоматика по кривой влажности и CO₂ определяет пик вывода и открывает заслонки для сушки за 2–3 часа до выборки.`,
+            risk: `Предотвращается массовая гибель («задохлики» на 20–21 день) и «липкий цыплёнок»; выводимость стабилизируется до 92%.`
+          }
+        },
+        sevexTemp: [37.9, 37.8, 37.8, 37.7, 37.7, 37.6, 37.5, 37.4, 37.2, 37.0, 36.9],
+        relayTemp: [38.3, 37.4, 38.2, 37.3, 38.1, 37.9, 37.2, 38.0, 37.7, 36.6, 37.4],
+        bioHeat:   [0.1, 0.2, 0.4, 0.8, 1.4, 2.2, 2.9, 3.4, 3.8, 4.0, 3.7]
+      },
+      duck: {
+        label: `Утки / Индейки (цикл 27–28 дней)`,
+        days: [1, 4, 7, 10, 13, 16, 19, 22, 25, 27, 28],
+        stages: {
+          1: {
+            kicker: `ЭТАП I · ДНИ 1–7`,
+            title: `Начальное развитие и контроль влаги`,
+            text: `До замыкания аллантоиса биологические требования разных видов птицы синхронны. КИМ удерживает стабильное тепловое поле без колебаний и предотвращает пересыхание белка.`,
+            risk: `Контрольный просмотр на 7-е сутки подтверждает дружное развитие сосудистой сети без ранних «кровяных колец».`
+          },
+          2: {
+            kicker: `ЭТАП II · ДНИ 8–22`,
+            title: `Активный рост и отвод интенсивного био-тепла`,
+            text: `Водоплавающие птицы выделяют существенно больше метаболического тепла во второй половине инкубации. Модуль КИМ по методу акад. Крылова пересчитывает тепловую нагрузку и дозирует охлаждение.`,
+            risk: `Предотвращается перегрев жирового обмена и задержка атрофии аллантоиса; второй просмотр на 13-е сутки.`
+          },
+          3: {
+            kicker: `ЭТАП III · ДНИ 23–28`,
+            title: `Усиленное охлаждение, опрыскивание и вывод`,
+            text: `Финальная фаза для уток и индеек требует повышенной влажности для размягчения скорлупы, периодического охлаждения и интенсивной вентиляции через БКУ-В.`,
+            risk: `Исключается захлёбывание птенцов в околоплодных жидкостях; третий просмотр на 25-е сутки.`
+          }
+        },
+        sevexTemp: [37.9, 37.8, 37.7, 37.6, 37.5, 37.4, 37.3, 37.1, 37.0, 36.9, 36.8],
+        relayTemp: [38.4, 37.3, 38.2, 37.2, 38.0, 37.9, 36.9, 37.7, 37.5, 36.5, 37.3],
+        bioHeat:   [0.1, 0.3, 0.7, 1.4, 2.3, 3.1, 3.8, 4.2, 4.5, 4.4, 4.0]
+      },
+      goose: {
+        label: `Гуси (цикл 30–31 день)`,
+        days: [1, 4, 8, 12, 15, 18, 21, 24, 27, 29, 31],
+        stages: {
+          1: {
+            kicker: `ЭТАП I · ДНИ 1–8`,
+            title: `Прогрев крупного яйца с высокой теплоёмкостью`,
+            text: `Масса гусиного яйца требует учёта большой тепловой инерции. Алгоритм «цифровой подписи» подстраивает мощность ТЭНов под реальную скорость прогрева массы яиц.`,
+            risk: `Отсутствие перегрева на входе исключает ранние эмбриональные уродства; I просмотр — на 8-е сутки.`
+          },
+          2: {
+            kicker: `ЭТАП II · ДНИ 9–24`,
+            title: `Пониженная влагопотеря и периодическое охлаждение`,
+            text: `Гусиные яйца теряют влагу медленнее (0,3–0,4% в сутки в начале цикла). Автоматика сочетает плавное ШИМ-охлаждение с программой орошения и проветривания.`,
+            risk: `Обеспечивается правильный минеральный обмен скорлупы; II просмотр — на 15-е сутки.`
+          },
+          3: {
+            kicker: `ЭТАП III · ДНИ 25–31`,
+            title: `Мощный теплоотвод и контролируемый вывод`,
+            text: `На заключительном этапе требуется максимальный воздухообмен и поддержание влажности для размягчения прочной скорлупы при проклеве.`,
+            risk: `Снижение доли «задохликов» в выводном шкафу; III просмотр — на 28-е сутки.`
+          }
+        },
+        sevexTemp: [37.8, 37.8, 37.7, 37.6, 37.5, 37.4, 37.2, 37.1, 37.0, 36.9, 36.8],
+        relayTemp: [38.3, 37.3, 38.2, 37.1, 38.0, 37.8, 36.8, 37.7, 37.5, 36.4, 37.3],
+        bioHeat:   [0.1, 0.3, 0.8, 1.6, 2.5, 3.4, 4.1, 4.5, 4.8, 4.6, 4.2]
+      }
+    };
+
+    const archNodes = {
+      intake: {
+        kicker: `Узел 01 · Защита на входе`,
+        title: `Забор свежего воздуха на высоте 5–6 метров`,
+        desc: `Приземный слой воздуха вокруг птицефабрик насыщен пылью, спорами плесени и аэрозольными патогенами. Забор приточного воздуха на высоте 5–6 метров отсекает основную биологическую нагрузку ещё до входа в вентиляционную установку.`,
+        impact: `Снижение нагрузки на фильтры тонкой очистки и уменьшение риска бактериального обсеменения инкубатория независимо от розы ветров и работ на территории.`
+      },
+      hepa: {
+        kicker: `Узел 02 · Стерильный контур`,
+        title: `Многоступенчатая фильтрация от G4 до HEPA H13`,
+        desc: `Воздух последовательно проходит грубую и тонкую очистку вплоть до класса HEPA H13, задерживающего 99,97% микрочастиц, бактерий и спор плесени. Регламент автоматики напоминает о ежемесячном обслуживании 1-го числа.`,
+        impact: `Формирует «биологическую броню» вокруг инкубируемого яйца и повышает сохранность молодняка с первых часов жизни.`
+      },
+      recup: {
+        kicker: `Узел 03 · Рекуперация тепла`,
+        title: `Возврат 85–90% энергии и защита от морозов ниже −15 °C`,
+        desc: `Тёплый и влажный отработанный воздух из камер (+38 °C, 60% влажности) передаёт своё тепло холодному уличному потоку через теплообменник. При сильных морозах (до −30 °C) БКУ-В автоматически подмешивает тёплый воздух от калорифера, исключая обмерзание конденсата.`,
+        impact: `Нагрузка на котельную и затраты на обогрев инкубатория снижаются в 2,5 раза, а система работает без сбоев даже в климате Урала и Сибири.`
+      },
+      chamber: {
+        kicker: `Узел 04 · Изоляция потоков`,
+        title: `Двухтрубная подача воздуха и избыточное давление в камерах`,
+        desc: `В отличие от старых схем, к каждому шкафу подводятся независимые пластиковые магистрали притока и вытяжки. Воздухообмен в залах снижается до санитарных норм персонала, а внутри шкафов поддерживается избыточное давление.`,
+        impact: `Даже если при выборке цыплят в зале повышается концентрация пыли и спор, воздух из камеры при открытии выходит наружу, не пуская патогены внутрь. После 11-го дня био-тепло эмбрионов экономит до 50% электричества.`
+      },
+      chiller: {
+        kicker: `Узел 05 · Вторичная энергия`,
+        title: `Чиллерная система с замкнутым контуром охлаждения`,
+        desc: `Вместо сброса нагретой воды охлаждения в канализацию система «Севекс» переводит отвод тепла в замкнутый цикл. Второй контур охладителя утилизирует тепло фазового перехода для нагрева технической воды.`,
+        impact: `Объём сточных вод сокращается на 70% (защита от экологических штрафов), а предприятие получает бесплатную горячую воду для автоматических моек и бытовых нужд.`
+      }
+    };
+
+    function selectSpecies(sp) {
+      appState.species = sp;
+      ['chicken', 'duck', 'goose'].forEach(function (key) {
+        const btn = document.getElementById('species-' + key);
+        if (btn) btn.classList.toggle('active', key === sp);
+      });
+      updateStageUI();
+      renderIncubationChart();
+    }
+
+    function selectStage(stageNum) {
+      appState.stage = stageNum;
+      [1, 2, 3].forEach(function (num) {
+        const btn = document.getElementById('stage-btn-' + num);
+        if (btn) {
+          btn.classList.toggle('active', num === stageNum);
+          btn.setAttribute('aria-selected', num === stageNum ? 'true' : 'false');
+        }
+      });
+      updateStageUI();
+    }
+
+    function updateStageUI() {
+      const cfg = speciesConfig[appState.species];
+      if (!cfg) return;
+      [1, 2, 3].forEach(function (num) {
+        const kickerEl = document.getElementById('stage-kicker-' + num);
+        if (kickerEl) kickerEl.textContent = cfg.stages[num].kicker;
+      });
+      const st = cfg.stages[appState.stage];
+      const titleEl = document.getElementById('stage-detail-title');
+      const textEl = document.getElementById('stage-detail-text');
+      const riskEl = document.getElementById('stage-detail-risk');
+      if (titleEl) titleEl.textContent = st.title;
+      if (textEl) textEl.textContent = st.text;
+      if (riskEl) riskEl.textContent = st.risk;
+    }
+
+    function renderIncubationChart() {
+      const canvas = document.getElementById('incubationChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const cfg = speciesConfig[appState.species];
+      const c1 = getToken('--data-1');
+      const c2 = getToken('--data-2');
+      const c4 = getToken('--data-4');
+      const cGrid = getToken('--outline-variant');
+      const cInk = getToken('--on-surface-variant');
+      const cFont = getToken('--font-label');
+
+      const dayLabels = cfg.days.map(function (d) { return 'День ' + d; });
+
+      if (incubationChart) {
+        incubationChart.destroy();
+      }
+      incubationChart = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: dayLabels,
+          datasets: [
+            {
+              label: `ШИМ «Севекс» (±0,1 °C)`,
+              data: cfg.sevexTemp,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 3,
+              tension: 0.25,
+              yAxisID: 'y'
+            },
+            {
+              label: `Релейный регулятор (±0,3–0,5 °C)`,
+              data: cfg.relayTemp,
+              borderColor: c4,
+              backgroundColor: c4,
+              borderWidth: 1.5,
+              borderDash: [5, 4],
+              pointRadius: 2,
+              tension: 0.15,
+              yAxisID: 'y'
+            },
+            {
+              label: `Био-тепло эмбрионов (Вт / 100 яиц)`,
+              data: cfg.bioHeat,
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 2,
+              pointRadius: 2,
+              tension: 0.3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: cInk,
+                font: { family: cFont, size: 11 },
+                boxWidth: 14
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid },
+              ticks: { color: cInk, font: { family: cFont, size: 11 } }
+            },
+            y: {
+              position: 'left',
+              min: 36.2,
+              max: 38.6,
+              title: {
+                display: true,
+                text: `Температура камеры, °C`,
+                color: cInk,
+                font: { family: cFont, size: 11 }
+              },
+              grid: { color: cGrid },
+              ticks: { color: cInk, font: { family: cFont, size: 11 } }
+            },
+            y1: {
+              position: 'right',
+              min: 0,
+              max: 5.2,
+              title: {
+                display: true,
+                text: `Био-тепло, Вт / 100 яиц`,
+                color: c2,
+                font: { family: cFont, size: 11 }
+              },
+              grid: { drawOnChartArea: false },
+              ticks: { color: c2, font: { family: cFont, size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function selectArchNode(nodeKey) {
+      appState.archNode = nodeKey;
+      const data = archNodes[nodeKey];
+      if (!data) return;
+
+      Object.keys(archNodes).forEach(function (k) {
+        const svgEl = document.getElementById('arch-node-' + k);
+        if (svgEl) svgEl.classList.toggle('active', k === nodeKey);
+        const btnEl = document.getElementById('arch-btn-' + k);
+        if (btnEl) btnEl.classList.toggle('active', k === nodeKey);
+      });
+
+      const kicker = document.getElementById('arch-detail-kicker');
+      const title = document.getElementById('arch-detail-title');
+      const desc = document.getElementById('arch-detail-desc');
+      const impact = document.getElementById('arch-detail-impact');
+      if (kicker) kicker.textContent = data.kicker;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (impact) impact.textContent = data.impact;
+    }
+
+    function handleArchKey(event, nodeKey) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectArchNode(nodeKey);
+      }
+    }
+
+    // Dual-input slider/number sync (dedicated handlers)
+    function syncAreaFromSlider(val) {
+      const clamped = Math.max(300, Math.min(5000, Number(val) || 1000));
+      appState.area = clamped;
+      const numEl = document.getElementById('input-area');
+      if (numEl) numEl.value = clamped;
+      clearActivePresets();
+      updateROI();
+    }
+
+    function syncAreaFromNumber(val) {
+      const parsed = Number(val);
+      if (isNaN(parsed)) return;
+      const clamped = Math.max(300, Math.min(5000, parsed));
+      appState.area = clamped;
+      const sliderEl = document.getElementById('slider-area');
+      if (sliderEl) sliderEl.value = clamped;
+      clearActivePresets();
+      updateROI();
+    }
+
+    function syncEggsFromSlider(val) {
+      const clamped = Math.max(20, Math.min(500, Number(val) || 100));
+      appState.eggs = clamped;
+      const numEl = document.getElementById('input-eggs');
+      if (numEl) numEl.value = clamped;
+      clearActivePresets();
+      updateROI();
+    }
+
+    function syncEggsFromNumber(val) {
+      const parsed = Number(val);
+      if (isNaN(parsed)) return;
+      const clamped = Math.max(20, Math.min(500, parsed));
+      appState.eggs = clamped;
+      const sliderEl = document.getElementById('slider-eggs');
+      if (sliderEl) sliderEl.value = clamped;
+      clearActivePresets();
+      updateROI();
+    }
+
+    function clearActivePresets() {
+      ['preset-small', 'preset-typical', 'preset-large'].forEach(function (id) {
+        const presetBtn = document.getElementById(id);
+        if (presetBtn) presetBtn.classList.remove('active');
+      });
+    }
+
+    function applyPreset(area, eggs, climate, activeId) {
+      appState.area = area;
+      appState.eggs = eggs;
+      appState.climate = climate;
+
+      clearActivePresets();
+      if (activeId) {
+        const btn = document.getElementById(activeId);
+        if (btn) btn.classList.add('active');
+      }
+
+      const sArea = document.getElementById('slider-area');
+      const nArea = document.getElementById('input-area');
+      const sEggs = document.getElementById('slider-eggs');
+      const nEggs = document.getElementById('input-eggs');
+      const selClimate = document.getElementById('select-climate');
+
+      if (sArea) sArea.value = area;
+      if (nArea) nArea.value = area;
+      if (sEggs) sEggs.value = eggs;
+      if (nEggs) nEggs.value = eggs;
+      if (selClimate) selClimate.value = climate;
+
+      updateROI();
+    }
+
+    function formatThousands(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function updateROI() {
+      const selClimate = document.getElementById('select-climate');
+      if (selClimate) appState.climate = selClimate.value;
+
+      const valAreaEl = document.getElementById('val-area');
+      const valEggsEl = document.getElementById('val-eggs');
+      if (valAreaEl) valAreaEl.textContent = formatThousands(appState.area) + ' м²';
+      if (valEggsEl) valEggsEl.textContent = formatThousands(appState.eggs) + ' тыс.';
+
+      // Grounded on source benchmarks:
+      // 0.0342 Gcal/m2/mo * 3000 rub/Gcal = 102.6 rub/m2/mo (~102.5k rub/mo for 1000 m2, within 85-120k range)
+      // Reduction by 2.5x => 60% heating savings
+      // Electricity per 100k eggs batch: 267.5k rub midpoint (175-360k range), 12 batches/year, up to 50% savings
+      const climateMonths = appState.climate === 'south' ? 5 : (appState.climate === 'ural' ? 7.5 : 6);
+      const roiLabel = appState.climate === 'south'
+        ? '2,2–2,5 сезона'
+        : (appState.climate === 'ural' ? '1,5–1,8 сезона' : '1,8–2,1 сезона');
+
+      const baseHeatSeason = appState.area * 0.0342 * 3000 * climateMonths; // rub/season
+      const sevexHeatSeason = baseHeatSeason / 2.5;
+      const heatSavings = baseHeatSeason - sevexHeatSeason;
+
+      const baseElecYear = (appState.eggs / 100) * 267500 * 12; // rub/year
+      const elecSavings = baseElecYear * 0.5;
+      const sevexElecYear = baseElecYear - elecSavings;
+
+      const roiEl = document.getElementById('roi-seasons');
+      const heatEl = document.getElementById('roi-heat-save');
+      const elecEl = document.getElementById('roi-elec-save');
+
+      if (roiEl) roiEl.textContent = roiLabel;
+      if (heatEl) heatEl.textContent = formatThousands(heatSavings / 1000) + ' тыс. руб.';
+      if (elecEl) elecEl.textContent = formatThousands(elecSavings / 1000) + ' тыс. руб.';
+
+      renderROIChart(baseHeatSeason, sevexHeatSeason, baseElecYear, sevexElecYear);
+    }
+
+    function renderROIChart(baseHeat, sevexHeat, baseElec, sevexElec) {
+      const canvas = document.getElementById('roiChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const c1 = getToken('--data-1');
+      const cContext = getToken('--data-context');
+      const cGrid = getToken('--outline-variant');
+      const cInk = getToken('--on-surface-variant');
+      const cFont = getToken('--font-label');
+
+      if (roiChart) {
+        roiChart.destroy();
+      }
+      roiChart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [`Отопление за сезон`, `Электричество за год (12 партий)`],
+          datasets: [
+            {
+              label: `Традиционная схема (тыс. руб.)`,
+              data: [Math.round(baseHeat / 1000), Math.round(baseElec / 1000)],
+              backgroundColor: cContext,
+              borderRadius: 2
+            },
+            {
+              label: `С решениями «Севекс» (тыс. руб.)`,
+              data: [Math.round(sevexHeat / 1000), Math.round(sevexElec / 1000)],
+              backgroundColor: c1,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: cInk,
+                font: { family: cFont, size: 11 },
+                boxWidth: 14
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { family: cFont, size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: `Расходы, тыс. руб.`,
+                color: cInk,
+                font: { family: cFont, size: 11 }
+              },
+              grid: { color: cGrid },
+              ticks: { color: cInk, font: { family: cFont, size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function copyContact(text, feedbackId) {
+      const fb = document.getElementById(feedbackId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (fb) fb.textContent = `Скопировано: ` + text;
+        }).catch(function () {
+          if (fb) fb.textContent = `Выделите для копирования: ` + text;
+        });
+      } else {
+        if (fb) fb.textContent = `Контакт: ` + text;
+      }
+    }
+
+    // Scroll reveal observer
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      initRevealObserver();
+      updateStageUI();
+      renderIncubationChart();
+      updateROI();
+    });
+  </script>
+</body>
+</html>
